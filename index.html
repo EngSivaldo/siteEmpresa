@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nome da Sua Empresa | Soluções Profissionais</title>
+
+    <!-- 🎨 Identidade Visual: Tailwind CSS e Google Fonts (Inter) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configuração de Cores e Tipografia */
+        :root {
+            --color-primary: #1a73e8; /* Azul sugerido */
+            --color-soft-black: #222222; /* Preto suave sugerido */
+            --color-light-gray: #f5f5f5; /* Cinza claro sugerido */
+        }
+
+        /* Estilos customizados Tailwind para cores específicas */
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .hover-bg-primary:hover { background-color: #155bb5; } /* Um tom mais escuro para o hover */
+        .border-primary { border-color: var(--color-primary); }
+
+        /* Aplica a fonte Inter globalmente */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-soft-black);
+            background-color: #ffffff;
+        }
+
+        /* Scroll-padding para navegação suave com o header fixo */
+        html {
+            scroll-padding-top: 5rem;
+        }
+        
+        /* Estilo para ícones SVG */
+        .icon {
+            stroke-width: 1.5;
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Estilo para a sombra do header fixo */
+        .header-shadow {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Header Fixo -->
+    <header id="header" class="header-shadow fixed top-0 left-0 w-full bg-white z-50 transition duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Nome da Empresa -->
+                <a href="#home" class="text-2xl font-bold text-primary">SUA EMPRESA</a>
+                
+                <!-- Menu de Navegação (Desktop) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary transition duration-200">Home</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-primary transition duration-200">Sobre Nós</a>
+                    <a href="#servicos" class="text-gray-600 hover:text-primary transition duration-200">Serviços</a>
+                    <a href="#contato" class="text-gray-600 hover:text-primary transition duration-200">Contato</a>
+                </nav>
+
+                <!-- Botão do Menu Hamburguer (Mobile) -->
+                <button id="menu-btn" class="md:hidden p-2 text-gray-600 hover:text-primary transition duration-200" aria-label="Menu">
+                    <!-- Ícone SVG de menu (três barras) -->
+                    <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <nav class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary" onclick="closeMenu()">Home</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary" onclick="closeMenu()">Sobre Nós</a>
+                <a href="#servicos" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary" onclick="closeMenu()">Serviços</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary" onclick="closeMenu()">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 1. Home (Hero) -->
+        <section id="home" class="bg-white py-24 sm:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-soft-black mb-4 leading-tight">
+                    Transformamos Ideias em <span class="text-primary">Resultados Reais</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    Nossa equipe oferece soluções estratégicas e inovadoras para impulsionar o seu negócio no mercado digital.
+                </p>
+                <div class="mt-10 flex justify-center">
+                    <a href="#servicos" class="bg-primary text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover-bg-primary transition duration-300 text-lg">
+                        Descubra Nossos Serviços
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sobre Nós (Quem Somos, Missão, Visão e Valores) -->
+        <section id="sobre" class="bg-light-gray py-24 sm:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-6 text-soft-black">Quem Somos</h2>
+                <p class="text-lg text-gray-600 text-center max-w-4xl mx-auto mb-16">
+                    Somos uma consultoria dedicada a fornecer excelência e inovação. Nossa paixão é criar valor duradouro para nossos clientes, baseados em uma parceria sólida e transparente.
+                </p>
+
+                <!-- Missão, Visão e Valores -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Missão Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary transition duration-300 hover:shadow-xl">
+                        <h3 class="text-2xl font-bold mb-3 text-soft-black flex items-center">
+                            <svg class="icon text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M4.5 9.75h15M3 6h18a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25H3a2.25 2.25 0 01-2.25-2.25V8.25A2.25 2.25 0 013 6z" />
+                            </svg>
+                            Missão
+                        </h3>
+                        <p class="text-gray-600">Oferecer soluções inovadoras que gerem crescimento sustentável e otimizem a performance de nossos parceiros de negócios.</p>
+                    </div>
+
+                    <!-- Visão Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary transition duration-300 hover:shadow-xl">
+                        <h3 class="text-2xl font-bold mb-3 text-soft-black flex items-center">
+                            <svg class="icon text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21 12 13.5H3.75z" />
+                            </svg>
+                            Visão
+                        </h3>
+                        <p class="text-gray-600">Ser reconhecida como líder em transformação digital e consultoria estratégica no mercado nacional até 2028.</p>
+                    </div>
+
+                    <!-- Valores Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary transition duration-300 hover:shadow-xl">
+                        <h3 class="text-2xl font-bold mb-3 text-soft-black flex items-center">
+                            <svg class="icon text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Valores
+                        </h3>
+                        <ul class="text-gray-600 space-y-2 list-none p-0">
+                            <li>• Ética e Transparência</li>
+                            <li>• Foco no Cliente</li>
+                            <li>• Inovação Constante</li>
+                            <li>• Excelência na Entrega</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Serviços -->
+        <section id="servicos" class="bg-white py-24 sm:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-6 text-soft-black">Nossos Serviços</h2>
+                <p class="text-lg text-gray-600 text-center max-w-4xl mx-auto mb-16">
+                    Oferecemos uma gama completa de serviços para cobrir todas as suas necessidades de negócio e tecnologia.
+                </p>
+
+                <!-- Lista de Serviços (3x2 grid) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Serviço 1: Consultoria Estratégica -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.006a3 3 0 01-5.223 1.813L3 20.25M9 17.25a3 3 0 005.223 1.813l-.007.006-2.122-2.122a1.5 1.5 0 01-.444-1.06V10.5m11.25 2.25L16.5 7.5l-2.25 2.25m4.5 4.5l-1.5 1.5m-1.5-1.5V17.25m0 0a3 3 0 00-5.223 1.813M15 9.75a3 3 0 00-5.223-1.813L8.25 7.5m12.75 7.5L16.5 7.5l-2.25 2.25m-1.5-1.5V6.75m0 0a3 3 0 00-5.223-1.813L8.25 4.5M3 10.5v11.25" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Consultoria Estratégica</h3>
+                        <p class="text-gray-600">Análise de mercado, planejamento de longo prazo e otimização de processos para máxima eficiência.</p>
+                    </div>
+
+                    <!-- Serviço 2: Desenvolvimento Web -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 8.25H4.5M10.5 8.25V3.75M10.5 8.25V12.75M15 19.5H9M15 19.5V15M15 19.5V12.75M10.5 15.75H4.5M19.5 19.5H13.5M19.5 19.5V15M19.5 19.5V12.75M19.5 8.25H13.5M19.5 8.25V3.75M19.5 8.25V12.75M10.5 19.5H4.5M10.5 19.5V15M10.5 19.5V12.75" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Desenvolvimento Web</h3>
+                        <p class="text-gray-600">Criação de sites institucionais, e-commerce e sistemas web personalizados, focados em performance e UX.</p>
+                    </div>
+
+                    <!-- Serviço 3: Marketing Digital -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75V15m-4.5 4.5h9m0 0h-9m0 0V5.25A2.25 2.25 0 018.25 3h7.5A2.25 2.25 0 0118 5.25v14.25m-4.5-9h2.25M12 9.75h4.5M12 6h2.25M12 12.75h2.25" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Marketing Digital</h3>
+                        <p class="text-gray-600">Gestão de tráfego, SEO, campanhas de anúncios e criação de conteúdo para aumentar sua presença online.</p>
+                    </div>
+                    
+                    <!-- Serviço 4: Suporte Técnico e Cloud -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12v.01M12 12V6M12 12v6M12 12H6M12 12h6M12 12H4.5M12 12H19.5" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Suporte Técnico e Cloud</h3>
+                        <p class="text-gray-600">Infraestrutura em nuvem (AWS/Azure), monitoramento e suporte técnico 24/7 para sua operação.</p>
+                    </div>
+                    
+                    <!-- Serviço 5: Análise de Dados (BI) -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25V17.25M7.5 14.25a3 3 0 00-3 3v3h12v-3a3 3 0 00-3-3m-6 0h6" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Business Intelligence (BI)</h3>
+                        <p class="text-gray-600">Coleta, processamento e visualização de dados para tomadas de decisão mais rápidas e inteligentes.</p>
+                    </div>
+
+                    <!-- Serviço 6: Identidade Visual e Branding -->
+                    <div class="p-6 rounded-xl border border-gray-200 transition duration-300 hover:shadow-lg">
+                        <svg class="icon text-primary mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m-6 9h18a2 2 0 002-2V7a2 2 0 00-2-2H3a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2 text-soft-black">Identidade Visual</h3>
+                        <p class="text-gray-600">Criação de logotipos, guias de marca e materiais gráficos que comunicam a essência da sua empresa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Contato -->
+        <section id="contato" class="bg-light-gray py-24 sm:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-6 text-soft-black">Fale Conosco</h2>
+                <p class="text-lg text-gray-600 text-center max-w-4xl mx-auto mb-16">
+                    Preencha o formulário abaixo ou entre em contato diretamente pelo WhatsApp para um atendimento rápido.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                    <!-- Formulário de Contato -->
+                    <div class="bg-white p-8 rounded-xl shadow-xl">
+                        <h3 class="text-2xl font-semibold mb-6 text-soft-black">Envie sua Mensagem</h3>
+                        <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                                    <input type="text" name="nome" id="nome" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                                    <input type="email" name="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150">
+                                </div>
+                                <div>
+                                    <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                                    <textarea name="mensagem" id="mensagem" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150"></textarea>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full bg-primary text-white font-semibold py-3 rounded-lg shadow-md hover-bg-primary transition duration-300">
+                                        Enviar Mensagem
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- Mensagem de feedback do formulário -->
+                        <div id="form-message" class="mt-4 text-center hidden p-3 rounded-lg bg-green-100 text-green-700 border border-green-300">
+                            Mensagem enviada com sucesso! Em breve entraremos em contato.
+                        </div>
+                    </div>
+
+                    <!-- Opções de Contato Rápido -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-xl">
+                            <h3 class="text-xl font-semibold mb-3 text-soft-black">Atendimento Rápido</h3>
+                            <p class="text-gray-600 mb-4">Clique abaixo para iniciar uma conversa diretamente no WhatsApp.</p>
+                            
+                            <button id="whatsapp-btn" class="flex items-center justify-center w-full bg-green-500 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-green-600 transition duration-300">
+                                <!-- Ícone do WhatsApp (SVG Simples) -->
+                                <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.0007 2.00004C6.53857 2.00004 2.00024 6.53837 2.00024 12.0005C2.00024 13.9113 2.50346 15.6888 3.40796 17.2287L2.01636 21.9845L6.96347 20.6277C8.42858 21.4925 10.134 22.0005 12.0007 22.0005H12.003C17.4611 22.0005 21.9994 17.4622 21.9994 12.0005C21.9994 6.53837 17.4611 2.00004 12.0007 2.00004ZM16.6358 14.8856C16.4026 15.3475 15.1187 15.9392 14.7735 16.0371C14.4283 16.1349 14.1624 16.1492 13.8965 16.0162C13.6306 15.8833 12.8223 15.4925 11.8385 15.1187C10.5546 14.6133 9.47525 13.6823 8.87878 12.6889C8.38466 11.8793 8.65057 11.1306 8.86576 10.9038C9.04351 10.7081 9.27663 10.6091 9.49182 10.3292C9.70701 10.0493 9.77341 9.94825 9.87124 9.69559C9.96906 9.44293 9.92014 9.27076 9.8488 9.1235C9.77672 8.97549 9.17068 7.50974 9.07354 7.24357C8.9764 6.9774 8.78018 6.92873 8.61483 6.92873C8.44874 6.92873 8.21557 6.92873 7.95079 6.92873C7.68528 6.92873 7.23466 7.02656 6.78404 7.54572C6.33342 8.06488 5.17646 9.20638 5.17646 11.4583C5.17646 13.7103 6.76286 15.9922 6.98822 16.3015C7.21359 16.6108 10.1504 21.0005 14.9996 21.0005C15.1793 21.0005 15.3418 20.9856 15.4891 20.9701L15.6946 20.9782C16.8913 20.7631 17.5818 20.6186 17.8477 20.4714C18.1136 20.3241 19.1677 19.5755 19.3828 19.2662C19.598 18.9569 19.6083 18.7847 19.5095 18.6125C19.4079 18.4404 16.8687 15.1504 16.6358 14.8856Z" />
+                                </svg>
+                                Falar no WhatsApp
+                            </button>
+                        </div>
+
+                        <!-- Localização (Placeholder) -->
+                        <div class="bg-white p-6 rounded-xl shadow-xl">
+                            <h3 class="text-xl font-semibold mb-3 text-soft-black">Nossa Localização</h3>
+                            <p class="text-gray-600">Rua da Inovação, 123 - Centro<br>Cidade, Estado, 01234-567, Brasil</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. Footer Institucional -->
+    <footer class="bg-soft-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- Coluna 1: Informações da Empresa -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-primary">SUA EMPRESA</h4>
+                    <p class="text-gray-400 text-sm">Oferecendo soluções estratégicas e excelência em serviços desde 20XX.</p>
+                </div>
+                
+                <!-- Coluna 2: Links Rápidos -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#sobre" class="hover:text-primary transition duration-200">Sobre Nós</a></li>
+                        <li><a href="#servicos" class="hover:text-primary transition duration-200">Nossos Serviços</a></li>
+                        <li><a href="#contato" class="hover:text-primary transition duration-200">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 3: Contato -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Entre em Contato</h4>
+                    <p class="text-gray-400">
+                        Email: <a href="mailto:contato@suaempresa.com" class="hover:text-primary transition duration-200">contato@suaempresa.com</a>
+                    </p>
+                    <p class="text-gray-400 mt-2">
+                        Telefone: (XX) XXXX-XXXX
+                    </p>
+                </div>
+
+                <!-- Coluna 4: Redes Sociais -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Siga-nos</h4>
+                    <div class="flex space-x-4">
+                        <!-- Facebook (Placeholder SVG) -->
+                        <a href="#" target="_blank" aria-label="Facebook" class="text-gray-400 hover:text-primary transition duration-200">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 5.016 3.657 9.175 8.442 9.878v-6.983h-2.52v-2.895h2.52V9.3c0-2.485 1.508-3.834 3.737-3.834 1.056 0 1.956.079 2.223.114v2.583h-1.543c-1.207 0-1.444.573-1.444 1.416v1.866h2.883l-.47 2.895h-2.413v6.983C18.343 21.175 22 17.016 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                        </a>
+                        <!-- Instagram (Placeholder SVG) -->
+                        <a href="#" target="_blank" aria-label="Instagram" class="text-gray-400 hover:text-primary transition duration-200">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.323 16.711a4.2 4.2 0 01-4.646 0c-1.638-.944-2.735-2.684-2.735-4.693V12c0-2.01.997-3.75 2.735-4.693a4.2 4.2 0 014.646 0c1.638.944 2.735 2.684 2.735 4.693v.018c0 2.009-1.097 3.75-2.735 4.693zm-3.323-2.91a2.8 2.8 0 100-5.6 2.8 2.8 0 000 5.6z"/></svg>
+                        </a>
+                        <!-- LinkedIn (Placeholder SVG) -->
+                        <a href="#" target="_blank" aria-label="LinkedIn" class="text-gray-400 hover:text-primary transition duration-200">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-2.4 15.6H7.2V9.6h2.4v8zm-1.2-10.8c-.8 0-1.44-.64-1.44-1.44 0-.8.64-1.44 1.44-1.44.8 0 1.44.64 1.44 1.44 0 .8-.64 1.44-1.44 1.44zm6.8 10.8h-2.4V13.8c0-.97-.018-2.22-.018-2.68-.018-1.346-.57-2.193-2.19-2.19-1.637 0-2.434 1.28-2.434 2.68V17.6H7.2V9.6h2.316v1.004c.32-.614 1.15-.98 2.376-.98 2.54 0 4.49 1.66 4.49 5.25v2.726z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Direitos Autorais -->
+            <div class="text-center text-sm text-gray-500 pt-4">
+                &copy; 2024 Nome da Sua Empresa. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- 💻 JavaScript para Interatividade (sem backend) -->
+    <script>
+        // Variáveis globais
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+
+        // 1. Alternar Menu Mobile
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Altera o ícone (opcional)
+        });
+
+        // Fecha o menu mobile ao clicar em um link
+        function closeMenu() {
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // 2. Ação do Botão WhatsApp
+        whatsappBtn.addEventListener('click', () => {
+            const phoneNumber = '5511999999999'; // Substitua pelo seu número de telefone (apenas números)
+            const defaultMessage = 'Olá! Gostaria de mais informações sobre seus serviços.';
+            const encodedMessage = encodeURIComponent(defaultMessage);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // 3. Simulação de Envio de Formulário (Sem Backend)
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Impede o envio real do formulário
+            
+            const formMessage = document.getElementById('form-message');
+            formMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+            formMessage.classList.add('bg-green-100', 'text-green-700');
+            formMessage.innerText = 'Mensagem enviada com sucesso! Em breve entraremos em contato.';
+            formMessage.classList.remove('hidden');
+
+            // Limpa o formulário após 1 segundo (simulação)
+            setTimeout(() => {
+                event.target.reset();
+                formMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 4. Efeito de Sombra no Header ao rolar
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.remove('h-20');
+                header.classList.add('h-16', 'shadow-lg'); // Encolhe e adiciona sombra mais forte
+            } else {
+                header.classList.remove('h-16', 'shadow-lg');
+                header.classList.add('h-20'); // Volta ao tamanho original
+            }
+        });
+
+    </script>
+</body>
+</html>
